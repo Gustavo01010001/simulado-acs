@@ -67,6 +67,9 @@ button.li:hover .vai{text-decoration:underline;text-underline-offset:4px}
 .bar{height:10px;border-radius:5px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--c,var(--link))}
 .duas{display:grid;gap:0 48px}@media(min-width:760px){.duas{grid-template-columns:1fr 1fr}}
+/* apostilas */
+.apo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;min-height:92px;margin:0 0 14px;padding:16px 20px;border-radius:12px;background:var(--c);color:#fff;text-decoration:none}
+.apo span{flex:1 1 9rem}.apo strong{display:block;font:800 min(1.35rem,10vw)/1.15 Sansita,Verdana,sans-serif}.apo small{display:block;color:#fff;margin-top:5px}.apo b{text-decoration:underline;text-underline-offset:4px}.apo:hover b{text-decoration-thickness:3px}
 /* questão */
 .qt{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
 .qt .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
@@ -121,7 +124,8 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-block:18px 28px}
 <nav class="abas" aria-label="Seções">
 <a href="#hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11.5 12 3l10 8.5V21h-7v-6H9v6H2z"/></svg>Hoje</a>
 <a href="#provas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zm3 4v2h8V6zm0 5v2h8v-2zm0 5v2h5v-2z" fill-rule="evenodd"/></svg>Provas</a>
-<a href="#guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v17H3zm2 6v9h14v-9zM7 2h2v4H7zm8 0h2v4h-2z" fill-rule="evenodd"/></svg>Datas e guia</a>
+<a href="#apostilas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4c4-1 7-.5 9 1.3v15C9 18.7 6 18.2 2 19zm20 0c-4-1-7-.5-9 1.3v15c2-1.6 5-2.1 9-1.3z"/></svg>Apostilas</a>
+<a href="#guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v17H3zm2 6v9h14v-9zM7 2h2v4H7zm8 0h2v4h-2z" fill-rule="evenodd"/></svg>Datas</a>
 </nav>
 <dialog id="dlg"><p id="dt"></p><div class="acoes"><button id="dn" class="bt">Voltar</button><button id="ds" class="bt p">Sim</button></div></dialog>
 <dialog id="mapa"></dialog>
@@ -337,7 +341,7 @@ function vHoje(){
   ${c?`<button class="bt y" id="cont">Continuar de onde parei<small>${esc(c.t)}: ${Object.keys(c.a).length} de ${c.ids.length} respondidas</small></button>`:`<button class="bt y" id="dia">Fazer o treino de hoje<small>10 questões, com explicação na hora</small></button>`}</div>${r.html}</div>
   <div class="w">
   ${c?`<p><button class="tx" id="dia">Fazer o treino de hoje</button></p>`:''}
-  <h2>Escolher a matéria</h2><p>São 10 questões por vez, sem relógio.</p>
+  <h2>Escolher a matéria</h2><p>São 10 questões por vez, sem relógio. Para aprender antes, <a href="#apostilas">abra as apostilas</a>.</p>
   ${['esp','port','rl','info'].map(k=>{const qs=Q.filter(q=>q.m==k),a=qs.filter(q=>S.st[q.id]).length;return `<button class="li tr" data-v="${k}" style="--c:var(--${k})"><span><strong>${M[k]}</strong><small>${k=='esp'?'75% da nota. ':''}Acertou ${a} de ${qs.length}</small></span><span class="vai">Treinar</span><span class="bar"><i style="width:${a/qs.length*100}%"></i></span></button>`}).join('')}
   ${er.length?`<button class="li" id="er"><span><strong>Refazer o que errei</strong><small>${er.length} ${er.length>1?'questões':'questão'}. Quando acertar, sai da lista.</small></span><span class="vai">Refazer</span></button>`:''}
   ${px?`<h2>Próxima data</h2><div class="data ${px[0]<=h?'ja':''}"><b>${px[2]}</b><span>${px[3]}<br><small>${px[4]}</small></span></div><p><a href="#guia">Ver todas as datas</a></p>`:''}</div>`;
@@ -354,6 +358,12 @@ function vProvas(){
   <div class="peso" style="--c:var(--port)"><span>Português, Raciocínio Lógico e Informática</span><b>0,8 ponto</b><i style="width:11%"></i></div>
   <h2>O que precisa para passar</h2><ul class="l"><li>Acertar pelo menos <b>5 das 10</b> questões de Específicos.</li><li>Ter nota final de <b>50 ou mais</b>.</li><li>As duas coisas juntas. Se faltar uma, a pessoa é desclassificada.</li></ul></div>`;
   on('.si',k=>S.cur&&S.cur.k===+k?vai('questao'):prova(k));
+}
+const AP=[['4-conhecimentos-especificos','esp','#1f4fa3',30,'SUS, trabalho do ACS, dengue, diabetes, amamentação'],['1-portugues','port','#b23a24',37,'Sílabas, acento, adjetivo, crase, interpretação de texto'],['2-raciocinio-logico','rl','#8a5a00',20,'Porcentagem, regra de três, conjuntos, sequências'],['3-informatica','info','#12675a',18,'Windows, teclado, Word, Excel, internet, segurança']];
+function vApostilas(){
+  m.innerHTML=`<div class="w"><h1 style="padding-top:28px">Apostilas para estudar</h1><p>Aulas curtas, uma por página, que começam do zero. Toque na matéria para abrir o PDF.</p><div style="margin-top:22px">
+  ${AP.map(a=>`<a class="apo" href="apostilas/${a[0]}.pdf" target="_blank" rel="noopener" style="--c:${a[2]}"><span><strong>${M[a[1]]}</strong><small>${a[3]} aulas${a[1]=='esp'?'. Vale 75% da nota: comece por esta':''}</small><small>${a[4]}</small></span><b>Abrir</b></a>`).join('')}</div>
+  <h2>Como usar</h2><ul class="l"><li>Uma ou duas aulas por dia já ajudam bastante.</li><li>Responda ao “Sua vez” no fim da aula. As respostas estão nas últimas páginas.</li><li>Depois da aula, faça o treino da mesma matéria aqui no site.</li><li>Dá para salvar no celular ou imprimir.</li></ul></div>`;
 }
 function vGuia(){
   const h=iso(hoje());
@@ -427,7 +437,7 @@ function vResultado(){
 }
 
 /* navegação: o botão voltar do celular funciona */
-const V={hoje:vHoje,provas:vProvas,guia:vGuia,questao:vQuestao,resultado:vResultado};
+const V={hoje:vHoje,provas:vProvas,apostilas:vApostilas,guia:vGuia,questao:vQuestao,resultado:vResultado};
 function mostra(){
   const v=V[location.hash.slice(1)]?location.hash.slice(1):'hoje';
   clearInterval(tick);cala();document.querySelectorAll('dialog[open]').forEach(d=>d.close());
